@@ -5,15 +5,15 @@
   --font-sans: 'Noto Sans KR', sans-serif;
 
   /** palette color */
-  --color-palette-primary: #4880EE;
-  --color-palette-red: #E84118;
-  --color-palette-gray: #DADADA;
-  --color-palette-lightgray: #F2F4F6;
+  --color-palette-primary: #4880ee;
+  --color-palette-red: #e84118;
+  --color-palette-gray: #dadada;
+  --color-palette-lightgray: #f2f4f6;
 
   /** font color */
-  --text-primary: #353C49;
-  --text-secondary: #6D7582;
-  --text-subtitle: #8D94A0;
+  --text-primary: #353c49;
+  --text-secondary: #6d7582;
+  --text-subtitle: #8d94a0;
 }
 
 /** text utilities */
