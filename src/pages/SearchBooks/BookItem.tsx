@@ -16,20 +16,26 @@ export const BookItem = ({ book }: BookItemProps) => {
     >
       <div className="flex items-center">
         <img src={book.thumbnail} alt={book.title} width={48} height={68} />
-        <span className="ml-12 title3 text-text-primary">{book.title}</span>
-        <span className="ml-4 body text-text-secondary">
+        <span className="ml-12 title3 text-text-primary break-keep">{book.title}</span>
+        <span className="ml-4 body text-text-secondary break-keep">
           {book.authors.join(', ')}
         </span>
       </div>
 
       <div className="flex items-center">
-        <span className="title3 text-text-primary">
+        <span className="title3 text-text-primary whitespace-nowrap">
           {book.price.toLocaleString()}원
         </span>
-        <button className="py-4 px-7 bg-palette-primary text-white caption rounded-lg ml-[56px]">
+        <button className={cn(
+          'py-4 px-7 bg-palette-primary rounded-lg ml-[56px]',
+          'text-white caption whitespace-nowrap'
+        )}>
           구매하기
         </button>
-        <button className="flex items-center gap-[5px] py-4 px-5 bg-palette-lightgray text-text-secondary caption rounded-lg ml-2">
+        <button className={cn(
+          'flex items-center gap-[5px] py-4 px-5 bg-palette-lightgray rounded-lg ml-2',
+          'text-text-secondary caption whitespace-nowrap'
+        )}>
           상세보기
           <IconChevronDown className="w-3.5 h-2 text-[#B1B8C0]" />
         </button>
