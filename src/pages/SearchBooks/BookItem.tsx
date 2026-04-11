@@ -1,5 +1,5 @@
 import type { Book } from '../../api/kakaoBook';
-import iconChevronDown from '../../assets/icons/icon-chevron-down.svg';
+import IconChevronDown from '../../assets/icons/icon-chevron-down.svg?react';
 import cn from 'classnames';
 
 interface BookItemProps {
@@ -31,7 +31,7 @@ export const BookItem = ({ book }: BookItemProps) => {
         </button>
         <button className="flex items-center gap-[5px] py-4 px-5 bg-palette-lightgray text-text-secondary caption rounded-lg ml-2">
           상세보기
-          <img src={iconChevronDown} alt="상세보기" className="w-3.5 h-2" />
+          <IconChevronDown className="w-3.5 h-2 text-[#B1B8C0]" />
         </button>
       </div>
     </div>

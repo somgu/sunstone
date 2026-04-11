@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useSearchHistory } from '../../hooks/useSearchHistory';
-import iconSearch from '../../assets/icons/icon-search.svg';
-import iconClose from '../../assets/icons/icon-close.svg';
+import IconSearch from '../../assets/icons/icon-search.svg?react';
+import IconClose from '../../assets/icons/icon-close.svg?react';
 import cn from 'classnames';
 
 interface SearchInputProps {
@@ -35,7 +35,7 @@ export const SearchInput = ({ onSearch }: SearchInputProps) => {
     >
       {/* 검색 입력창 */}
       <div className="flex items-center gap-3 px-2.5 py-2.5">
-        <img src={iconSearch} alt="검색" className="w-7.5 h-7.5 shrink-0" />
+        <IconSearch className="w-7.5 h-7.5 shrink-0 text-text-primary" />
         <input
           className="flex-1 bg-transparent outline-none caption text-text-primary placeholder:text-text-subtitle"
           value={inputValue}
@@ -68,11 +68,7 @@ export const SearchInput = ({ onSearch }: SearchInputProps) => {
                 className="shrink-0 cursor-pointer"
                 onClick={() => removeHistory(item)}
               >
-                <img
-                  src={iconClose}
-                  alt="검색기록 삭제"
-                  className="w-5 h-5 shrink-0"
-                />
+                <IconClose className="w-5 h-5 shrink-0 text-text-subtitle" />
               </button>
             </li>
           ))}
