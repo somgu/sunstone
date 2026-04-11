@@ -1,0 +1,39 @@
+import type { Book } from '../../api/kakaoBook';
+import iconChevronDown from '../../assets/icons/icon-chevron-down.svg';
+import cn from 'classnames';
+
+interface BookItemProps {
+  book: Book;
+}
+export const BookItem = ({ book }: BookItemProps) => {
+  return (
+    <div
+      key={book.isbn}
+      className={cn(
+        'h-[100px] flex p-4 pl-12 items-center justify-between',
+        'border-b border-[#d2d6da]'
+      )}
+    >
+      <div className="flex items-center">
+        <img src={book.thumbnail} alt={book.title} width={48} height={68} />
+        <span className="ml-12 title3 text-text-primary">{book.title}</span>
+        <span className="ml-4 body text-text-secondary">
+          {book.authors.join(', ')}
+        </span>
+      </div>
+
+      <div className="flex items-center">
+        <span className="title3 text-text-primary">
+          {book.price.toLocaleString()}원
+        </span>
+        <button className="py-4 px-7 bg-palette-primary text-white caption rounded-lg ml-[56px]">
+          구매하기
+        </button>
+        <button className="flex items-center gap-[5px] py-4 px-5 bg-palette-lightgray text-text-secondary caption rounded-lg ml-2">
+          상세보기
+          <img src={iconChevronDown} alt="상세보기" className="w-3.5 h-2" />
+        </button>
+      </div>
+    </div>
+  );
+};
