@@ -3,6 +3,74 @@
 
 @theme {
   --font-sans: 'Noto Sans KR', sans-serif;
+
+  /** palette color */
+  --color-palette-primary: #4880EE;
+  --color-palette-red: #E84118;
+  --color-palette-gray: #DADADA;
+  --color-palette-lightgray: #F2F4F6;
+
+  /** font color */
+  --text-primary: #353C49;
+  --text-secondary: #6D7582;
+  --text-subtitle: #8D94A0;
+}
+
+/** text utilities */
+@utility title1 {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+@utility title2 {
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+@utility title3 {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+
+@utility body1 {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+
+@utility body2 {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 14px;
+  letter-spacing: 0;
+}
+
+@utility body2-bold {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 14px;
+  letter-spacing: 0;
+}
+
+@utility caption {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: 0;
+}
+
+@utility small {
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 10px;
+  letter-spacing: 0;
 }
 
 * {
