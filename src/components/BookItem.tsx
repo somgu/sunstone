@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import type { Book } from '../../api/kakaoBook';
-import { getBookstoreLinks } from '../../utils';
+import type { Book } from '../api/kakaoBook';
+import { getBookstoreLinks } from '../utils';
 import { BookItemDetail } from './BookItemDetail';
 import { PurchaseButton } from './PurchaseButton';
 import { DetailToggleButton } from './DetailToggleButton';
+import { HeartButton } from './HeartButton';
 import cn from 'classnames';
 
 interface BookItemProps {
@@ -26,7 +27,14 @@ export const BookItem = ({ book }: BookItemProps) => {
       )}
     >
       <div className="flex items-center">
-        <img src={book.thumbnail} alt={book.title} width={48} height={68} />
+        <div className="relative shrink-0">
+          <img src={book.thumbnail} alt={book.title} width={48} height={68} />
+          <HeartButton
+            book={book}
+            size={16}
+            className="absolute top-px right-px cursor-pointer"
+          />
+        </div>
         <span className="ml-12 title3 text-text-primary break-keep">
           {book.title}
         </span>

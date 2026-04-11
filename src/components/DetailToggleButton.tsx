@@ -1,4 +1,4 @@
-import IconChevronDown from '../../assets/icons/icon-chevron-down.svg?react';
+import IconChevronDown from '../assets/icons/icon-chevron-down.svg?react';
 import cn from 'classnames';
 
 interface DetailToggleButtonProps {

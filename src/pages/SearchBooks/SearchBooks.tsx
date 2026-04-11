@@ -3,7 +3,7 @@ import { useSearchBook } from '../../hooks/kakaoBook';
 import type { Book, BookSearchParams } from '../../api/kakaoBook';
 import { SearchInput } from './SearchInput';
 import { DetailSearch } from './DetailSearch';
-import { BookItem } from './BookItem';
+import { BookItem } from '../../components/BookItem';
 import { useInfiniteScroll } from '../../hooks/useInfiniteScroll';
 import iconBookUrl from '../../assets/icons/icon-book.png';
 

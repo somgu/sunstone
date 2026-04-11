@@ -1,7 +1,8 @@
-import type { Book } from '../../api/kakaoBook';
-import { getBookstoreLinks } from '../../utils';
+import type { Book } from '../api/kakaoBook';
+import { getBookstoreLinks } from '../utils';
 import { PurchaseButton } from './PurchaseButton';
 import { DetailToggleButton } from './DetailToggleButton';
+import { HeartButton } from './HeartButton';
 
 interface BookItemDetailProps {
   book: Book;
@@ -15,11 +16,17 @@ export const BookItemDetail = ({ book, onClose }: BookItemDetailProps) => {
   return (
     <div className="flex p-12 border-b border-[#d2d6da]">
       {/* 썸네일 */}
-      <img
-        src={book.thumbnail}
-        alt={book.title}
-        className="shrink-0 object-cover w-[210px] h-[280px]"
-      />
+      <div className="relative shrink-0 w-[210px] h-[280px]">
+        <img
+          src={book.thumbnail}
+          alt={book.title}
+          className="w-full h-full object-cover"
+        />
+        <HeartButton
+          book={book}
+          className="absolute top-2 right-2 cursor-pointer"
+        />
+      </div>
 
       {/* 책 정보 */}
       <div className="flex-1 flex flex-col min-w-0 ml-8">
