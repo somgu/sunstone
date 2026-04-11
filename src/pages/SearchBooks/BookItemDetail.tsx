@@ -1,7 +1,7 @@
 import type { Book } from '../../api/kakaoBook';
-import IconChevronDown from '../../assets/icons/icon-chevron-down.svg?react';
 import { getBookstoreLinks } from '../../utils';
-import cn from 'classnames';
+import { PurchaseButton } from './PurchaseButton';
+import { DetailToggleButton } from './DetailToggleButton';
 
 interface BookItemDetailProps {
   book: Book;
@@ -44,18 +44,7 @@ export const BookItemDetail = ({ book, onClose }: BookItemDetailProps) => {
 
       {/* 가격 + 버튼 */}
       <div className="flex flex-col items-end justify-between shrink-0 ml-12">
-        {/* 상세보기 */}
-        <button
-          type="button"
-          className={cn(
-            'flex items-center gap-[5px] py-3 px-5 bg-palette-lightgray rounded-lg',
-            'text-text-secondary caption leading-[22px] whitespace-nowrap cursor-pointer'
-          )}
-          onClick={onClose}
-        >
-          상세보기
-          <IconChevronDown className="w-3.5 h-2 text-[#B1B8C0] rotate-180" />
-        </button>
+        <DetailToggleButton isExpanded={true} onClick={onClose} />
 
         {/* 가격 + 구매하기 */}
         <div className="flex flex-col items-end gap-2">
@@ -85,18 +74,10 @@ export const BookItemDetail = ({ book, onClose }: BookItemDetailProps) => {
             </span>
           )}
 
-          <a
-            href={bookstoreLink ?? undefined}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              'flex items-center justify-center w-[240px] h-[48px] bg-palette-primary rounded-lg mt-7',
-              'text-white caption',
-              !bookstoreLink && 'opacity-50 pointer-events-none'
-            )}
-          >
-            구매하기
-          </a>
+          <PurchaseButton
+            href={bookstoreLink}
+            className="w-[240px] h-[48px] mt-7"
+          />
         </div>
       </div>
     </div>
