@@ -70,11 +70,11 @@ export const SearchBooks = () => {
       {/* 초기 화면 */}
       {!data && (
         <div className="flex flex-col justify-center items-center flex-1">
-        <img src={iconBookUrl} width={80} height={80} />
-        <div className="caption text-text-secondary mt-6">
-          검색된 결과가 없습니다.
+          <img src={iconBookUrl} width={80} height={80} />
+          <div className="caption text-text-secondary mt-6">
+            검색된 결과가 없습니다.
+          </div>
         </div>
-      </div>
       )}
 
       {/* 무한스크롤 sentinel */}

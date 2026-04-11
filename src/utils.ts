@@ -10,4 +10,4 @@ export const getBookstoreLinks = (isbn: string) => {
   if (!code) return null;
 
   return `https://search.kyobobook.co.kr/search?keyword=${code}`;
-}
+};
