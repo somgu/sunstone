@@ -1,9 +1,25 @@
+import { useState, useCallback } from 'react';
 import { useWishlistContext } from '../../contexts/WishlistContext';
 import { BookItem } from '../../components/BookItem';
+import { useInfiniteScroll } from '../../hooks/useInfiniteScroll';
 import iconBookUrl from '../../assets/icons/icon-book.png';
+
+const PAGE_SIZE = 10;
 
 export const WishList = () => {
   const { wishlist } = useWishlistContext();
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  const visibleBooks = wishlist.slice(0, visibleCount);
+  const hasMore = visibleCount < wishlist.length;
+
+  const handleLoadMore = useCallback(() => {
+    if (hasMore) {
+      setVisibleCount((c) => c + PAGE_SIZE);
+    }
+  }, [hasMore]);
+
+  const sentinelRef = useInfiniteScroll(handleLoadMore);
 
   return (
     <div className="flex flex-col flex-1">
@@ -18,10 +34,13 @@ export const WishList = () => {
 
       {/* 저장된 위시리스트 */}
       <div className="mt-9 flex flex-col">
-        {wishlist.map((book) => (
+        {visibleBooks.map((book) => (
           <BookItem key={book.isbn} book={book} />
         ))}
       </div>
+
+      {/* 무한스크롤 sentinel */}
+      <div ref={sentinelRef} />
 
       {/* 초기 화면 */}
       {wishlist.length === 0 && (
