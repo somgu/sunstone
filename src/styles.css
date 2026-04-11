@@ -77,8 +77,19 @@
   font-family: var(--font-sans);
 }
 
+html,
+body {
+  height: 100%;
+}
+
 body {
   @apply m-0;
   font-family: 'Noto Sans KR';
   background-color: white;
+}
+
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
 }

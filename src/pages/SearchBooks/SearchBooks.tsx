@@ -5,6 +5,7 @@ import { SearchInput } from './SearchInput';
 import { DetailSearch } from './DetailSearch';
 import { BookItem } from './BookItem';
 import { useInfiniteScroll } from '../../hooks/useInfiniteScroll';
+import iconBookUrl from '../../assets/icons/icon-book.png';
 
 export const SearchBooks = () => {
   const [searchParams, setSearchParams] = useState<BookSearchParams>({
@@ -40,7 +41,7 @@ export const SearchBooks = () => {
   const books = data?.pages.flatMap((page) => page.documents) ?? [];
 
   return (
-    <div>
+    <div className="flex flex-col flex-1">
       <div className="title2 text-[#1a1e27]">도서 검색</div>
 
       <div className="flex items-start">
@@ -48,18 +49,16 @@ export const SearchBooks = () => {
         <DetailSearch onSearch={handleDetailSearch} />
       </div>
 
-      {data && (
-        <div className="text-text-primary caption leading-6 mt-6">
-          도서 검색 결과
-          <span className="ml-4">
-            총{' '}
-            <span className="text-palette-primary">
-              {data.pages[0].meta.total_count.toLocaleString()}
-            </span>
-            건
+      <div className="text-text-primary caption leading-6 mt-6">
+        도서 검색 결과
+        <span className="ml-4">
+          총{' '}
+          <span className="text-palette-primary">
+            {data?.pages[0].meta.total_count.toLocaleString() ?? 0}
           </span>
-        </div>
-      )}
+          건
+        </span>
+      </div>
 
       {/* 검색 결과 */}
       <div className="mt-9 flex flex-col">
@@ -67,6 +66,16 @@ export const SearchBooks = () => {
           <BookItem key={book.isbn} book={book} />
         ))}
       </div>
+
+      {/* 초기 화면 */}
+      {!data && (
+        <div className="flex flex-col justify-center items-center flex-1">
+        <img src={iconBookUrl} width={80} height={80} />
+        <div className="caption text-text-secondary mt-6">
+          검색된 결과가 없습니다.
+        </div>
+      </div>
+      )}
 
       {/* 무한스크롤 sentinel */}
       <div ref={sentinelRef} />
