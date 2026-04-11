@@ -1,11 +1,14 @@
 import type { Book } from '../../api/kakaoBook';
 import IconChevronDown from '../../assets/icons/icon-chevron-down.svg?react';
+import { getBookstoreLinks } from '../../utils';
 import cn from 'classnames';
 
 interface BookItemProps {
   book: Book;
 }
 export const BookItem = ({ book }: BookItemProps) => {
+  const bookstoreLink = getBookstoreLinks(book.isbn);
+
   return (
     <div
       key={book.isbn}
@@ -26,12 +29,18 @@ export const BookItem = ({ book }: BookItemProps) => {
         <span className="title3 text-text-primary whitespace-nowrap">
           {book.price.toLocaleString()}원
         </span>
-        <button className={cn(
-          'py-4 px-7 bg-palette-primary rounded-lg ml-[56px]',
-          'text-white caption whitespace-nowrap'
-        )}>
+        <a
+          href={bookstoreLink ?? undefined}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            'py-4 px-7 bg-palette-primary rounded-lg ml-[56px]',
+            'text-white caption whitespace-nowrap',
+            !bookstoreLink && 'opacity-50 pointer-events-none'
+          )}
+        >
           구매하기
-        </button>
+        </a>
         <button className={cn(
           'flex items-center gap-[5px] py-4 px-5 bg-palette-lightgray rounded-lg ml-2',
           'text-text-secondary caption whitespace-nowrap'
